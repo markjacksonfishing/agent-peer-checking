@@ -18,7 +18,7 @@ original model this builds on is in `afsa-model-2024.md`.
 | `DESIGN.md` | The design, measures and predictions, written before any defended attack run, with the two amendments made during honest-only calibration |
 | `sim.py` | The simulation core (numba) |
 | `calibrate.py` | Sets check thresholds from honest-only runs, then matches every detector to a 1% false-exclusion rate |
-| `experiments.py` | The pre-specified sweep: 14,880 runs -> `results.csv` |
+| `experiments.py` | The pre-specified sweep: 14,880 runs -> `results.csv` (stored here as `results.csv.gz`; the analysis scripts read either) |
 | `extras.py` | Exploratory follow-ups: which check does the work, sensitivity to the trust threshold -> `extras.csv` |
 | `analyze.py` | Prints the summary tables and the paired tests of each prediction |
 | `tables.py` | Prints the numbers quoted in the write-up, with 95% bootstrap intervals over seeds |

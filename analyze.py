@@ -11,6 +11,10 @@ DEG = {1.0: 4, 1.4: 6, 1.7: 14, 2.0: 21}
 
 
 def load(path="results.csv"):
+    # the repository stores the main results gzipped; a fresh sweep writes results.csv
+    import os
+    if not os.path.exists(path) and os.path.exists(path + ".gz"):
+        path = path + ".gz"
     df = pd.read_csv(path)
     df["degree"] = df["R"].map(DEG)
     df["detect"] = 1 - df["exposure_mean"]
