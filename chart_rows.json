@@ -1,0 +1,194 @@
+[
+ {
+  "neighbors": 4,
+  "attacker": "strong",
+  "defense": "local",
+  "reduction": 50.7,
+  "lo": 47.7,
+  "hi": 54.0
+ },
+ {
+  "neighbors": 4,
+  "attacker": "strong",
+  "defense": "central10",
+  "reduction": 69.7,
+  "lo": 66.5,
+  "hi": 72.5
+ },
+ {
+  "neighbors": 4,
+  "attacker": "strong",
+  "defense": "central",
+  "reduction": 94.1,
+  "lo": 93.3,
+  "hi": 94.8
+ },
+ {
+  "neighbors": 4,
+  "attacker": "stealth",
+  "defense": "local",
+  "reduction": 9.1,
+  "lo": 5.9,
+  "hi": 13.4
+ },
+ {
+  "neighbors": 4,
+  "attacker": "stealth",
+  "defense": "central10",
+  "reduction": 40.1,
+  "lo": 37.0,
+  "hi": 42.9
+ },
+ {
+  "neighbors": 4,
+  "attacker": "stealth",
+  "defense": "central",
+  "reduction": 92.1,
+  "lo": 91.5,
+  "hi": 92.6
+ },
+ {
+  "neighbors": 6,
+  "attacker": "strong",
+  "defense": "local",
+  "reduction": 62.6,
+  "lo": 60.5,
+  "hi": 65.1
+ },
+ {
+  "neighbors": 6,
+  "attacker": "strong",
+  "defense": "central10",
+  "reduction": 68.0,
+  "lo": 65.5,
+  "hi": 70.7
+ },
+ {
+  "neighbors": 6,
+  "attacker": "strong",
+  "defense": "central",
+  "reduction": 96.2,
+  "lo": 95.6,
+  "hi": 96.7
+ },
+ {
+  "neighbors": 6,
+  "attacker": "stealth",
+  "defense": "local",
+  "reduction": 11.3,
+  "lo": 9.0,
+  "hi": 13.7
+ },
+ {
+  "neighbors": 6,
+  "attacker": "stealth",
+  "defense": "central10",
+  "reduction": 37.1,
+  "lo": 35.4,
+  "hi": 39.0
+ },
+ {
+  "neighbors": 6,
+  "attacker": "stealth",
+  "defense": "central",
+  "reduction": 87.9,
+  "lo": 86.5,
+  "hi": 89.2
+ },
+ {
+  "neighbors": 14,
+  "attacker": "strong",
+  "defense": "local",
+  "reduction": 73.4,
+  "lo": 70.4,
+  "hi": 76.5
+ },
+ {
+  "neighbors": 14,
+  "attacker": "strong",
+  "defense": "central10",
+  "reduction": 67.4,
+  "lo": 64.5,
+  "hi": 70.0
+ },
+ {
+  "neighbors": 14,
+  "attacker": "strong",
+  "defense": "central",
+  "reduction": 95.8,
+  "lo": 95.1,
+  "hi": 96.4
+ },
+ {
+  "neighbors": 14,
+  "attacker": "stealth",
+  "defense": "local",
+  "reduction": 7.8,
+  "lo": 6.8,
+  "hi": 8.8
+ },
+ {
+  "neighbors": 14,
+  "attacker": "stealth",
+  "defense": "central10",
+  "reduction": 33.3,
+  "lo": 31.6,
+  "hi": 34.9
+ },
+ {
+  "neighbors": 14,
+  "attacker": "stealth",
+  "defense": "central",
+  "reduction": 83.1,
+  "lo": 80.9,
+  "hi": 85.3
+ },
+ {
+  "neighbors": 21,
+  "attacker": "strong",
+  "defense": "local",
+  "reduction": 78.6,
+  "lo": 75.8,
+  "hi": 81.3
+ },
+ {
+  "neighbors": 21,
+  "attacker": "strong",
+  "defense": "central10",
+  "reduction": 65.3,
+  "lo": 62.6,
+  "hi": 67.7
+ },
+ {
+  "neighbors": 21,
+  "attacker": "strong",
+  "defense": "central",
+  "reduction": 96.5,
+  "lo": 96.1,
+  "hi": 96.8
+ },
+ {
+  "neighbors": 21,
+  "attacker": "stealth",
+  "defense": "local",
+  "reduction": 1.6,
+  "lo": -0.1,
+  "hi": 3.2
+ },
+ {
+  "neighbors": 21,
+  "attacker": "stealth",
+  "defense": "central10",
+  "reduction": 24.3,
+  "lo": 22.6,
+  "hi": 25.9
+ },
+ {
+  "neighbors": 21,
+  "attacker": "stealth",
+  "defense": "central",
+  "reduction": 78.4,
+  "lo": 75.5,
+  "hi": 81.1
+ }
+]
