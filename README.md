@@ -33,11 +33,21 @@ pip install numpy numba pandas
 python3 calibrate.py        # about 3 minutes
 python3 experiments.py      # about 25 minutes on 2 cores
 python3 extras.py           # about 10 minutes
-python3 analyze.py results.csv
-python3 tables.py
+python3 analyze.py          # reads the stored results.csv.gz
+python3 tables.py           # same; pass a path to analyze a rerun
 python3 diagnose.py
 ```
-Runs are seeded and deterministic for a given numpy/numba version.
+`analyze.py` and `tables.py` read the stored `results.csv.gz` unless you pass
+another file, for example `python3 tables.py results.csv` after a rerun.
+
+Runs are seeded. On one machine, repeated runs give identical output. Across
+machines they agree closely but not bit for bit: a full rerun on arm64 macOS
+(Python 3.12) against the stored results from x86-64 Linux (Python 3.13), with
+the same numpy and numba versions, differed in 8,544 of 14,880 rows, only in
+heading error and progress, by at most 3e-9. The other 16 measures were
+identical in every row, and every number quoted below was unchanged. The
+calibration files differed by at most 1.3e-14 (relative). The cause has not
+been isolated.
 
 ## The model in brief
 Every step each agent computes the shared rule and broadcasts the velocity it
@@ -72,16 +82,31 @@ this problem: `trusted_links_mean`, `influenced_mean`, `ever_flagged` and
 `results_v1_prespecified_metrics.csv`; all shared columns are identical.
 
 ## Headline results
-Strong attackers (liar and strong open attacker pooled, 960 runs per defense):
+Strong attackers (liar and strong open attacker pooled, 960 rows per defense):
 
-| Defense | Honest agents under influence | Influence removed | Heading error (deg) | Cohesion |
+| Defense | Heading error (deg) | Cohesion | Honest agents under influence | Influence removed |
 |---|---|---|---|---|
-| none | 12.2 | | 10.6 | 0.74 |
-| W-MSR F=1 | 10.9 | 11% | 9.1 | 0.60 |
-| W-MSR F=2 | 9.2 | 24% | 7.2 | 0.47 |
-| local promise checking | 3.7 | 69% | 4.7 | 0.69 |
-| central monitor, 10% of steps | 4.0 | 67% | 5.6 | 0.78 |
-| central monitor, every step | 0.5 | 96% | 3.7 | 0.79 |
+| none | 10.6 | 0.74 | 12.2 | |
+| W-MSR F=1 | 9.1 | 0.60 | does not apply | does not apply |
+| W-MSR F=2 | 7.2 | 0.47 | does not apply | does not apply |
+| local promise checking | 4.7 | 0.69 | 3.7 | 69% |
+| central monitor, 10% of steps | 5.6 | 0.78 | 4.0 | 67% |
+| central monitor, every step | 3.7 | 0.79 | 0.5 | 96% |
+
+How to read it:
+- Heading error and cohesion apply to every defense. Use them to compare W-MSR
+  with the others.
+- "Under influence" counts honest agents that still trust at least one
+  neighboring attacker. W-MSR never marks a neighbor as untrusted, so the
+  simulator counts every attacker link as trusted under W-MSR and the measure
+  cannot credit it. An earlier version of this table listed 11% and 24% for
+  W-MSR; those figures only reflected attackers drifting away and have been
+  removed.
+- 960 rows is not always 960 distinct runs. With no defense or W-MSR nobody
+  reads the announcements, so the liar and the strong open attacker behave
+  identically and each of those rows is 480 distinct runs counted twice. The
+  detecting defenses have some identical pairs too: 661 distinct rows for the
+  central monitor, 853 for the 10% monitor and 932 for local checking.
 
 Against the stealth attacker local checking removed 6% of influence; the
 central monitor removed 83%. Run `python3 tables.py` for everything quoted in
@@ -96,5 +121,19 @@ the write-up.
 - Trust is not shared, so collusion through false reports is not tested.
 - One set of weights and noise levels, 100 agents, two dimensions, 20 seeds per
   setting.
+- The design note says the predictions were written before any defended attack
+  run. That is true of the order in which the work was done, but it cannot be
+  checked from this repository: design, code and results arrived together in the
+  first commit.
+- Detectors were matched to a 1% false-exclusion rate on calibration seeds
+  (1000-1007). On the sweep's own honest-only runs the rate was 0.5% to 1.2% for
+  local checking and 0.8% to 1.0% for the central monitors, so the match is
+  approximate.
+- The same seed gives every defense the same starting positions and the same
+  attackers, but not the same noise: defenses draw different numbers of random
+  values, so the noise streams diverge.
 - The code was built with an AI coding assistant and has not been independently
-  reviewed. Review and replication are welcome: please open an issue.
+  reviewed. The author has rerun it on a second machine (see Reproduce), which
+  checks that it runs and reproduces, not that the checks, the W-MSR baseline
+  or the measures are implemented correctly. `extras.py` was not part of that
+  rerun. Review and replication are welcome: please open an issue.
