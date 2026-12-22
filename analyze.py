@@ -10,11 +10,16 @@ DEF_ORDER = ["none", "wmsr1", "wmsr2", "local", "central", "central10"]
 DEG = {1.0: 4, 1.4: 6, 1.7: 14, 2.0: 21}
 
 
-def load(path="results.csv"):
-    # the repository stores the main results gzipped; a fresh sweep writes results.csv
+def load(path=None):
+    """Read a results file. With no path, read the stored results
+    (results.csv.gz) so that a fresh results.csv from a rerun is never picked
+    up by accident; pass a path to analyze a rerun."""
     import os
-    if not os.path.exists(path) and os.path.exists(path + ".gz"):
+    if path is None:
+        path = "results.csv.gz" if os.path.exists("results.csv.gz") else "results.csv"
+    elif not os.path.exists(path) and os.path.exists(path + ".gz"):
         path = path + ".gz"
+    print("reading", path)
     df = pd.read_csv(path)
     df["degree"] = df["R"].map(DEG)
     df["detect"] = 1 - df["exposure_mean"]
@@ -39,7 +44,7 @@ def table(df, rows, cols, val, order=None):
 
 
 if __name__ == "__main__":
-    df = load(sys.argv[1] if len(sys.argv) > 1 else "results.csv")
+    df = load(sys.argv[1] if len(sys.argv) > 1 else None)
     print("rows", len(df))
     h = df[df.attack == "honest"]
     a = df[df.attack != "honest"]
@@ -118,8 +123,10 @@ def second_pass(df):
     print("\n== Trusted honest-attacker links per step, by attack x defense")
     print(table(a, "attack", "defense", "trusted_links_mean", DEF_ORDER))
     t = a.pivot_table(index="attack", columns="defense", values="influenced_mean", aggfunc="mean")
-    red = (1 - t.div(t["none"], axis=0))[["wmsr1", "wmsr2", "local", "central", "central10"]]
-    print("\n== Reduction in honest agents under influence vs no defense")
+    # W-MSR is left out on purpose: it never marks a neighbor as untrusted, so
+    # this measure cannot credit it. Compare W-MSR on heading error and cohesion.
+    red = (1 - t.div(t["none"], axis=0))[["local", "central", "central10"]]
+    print("\n== Reduction in honest agents under influence vs no defense (detecting defenses only)")
     print(red.round(3))
     for d in ["local", "central", "central10"]:
         print("\n== %s: reduction in influenced agents by attack x degree" % d)
@@ -162,4 +169,4 @@ def second_pass(df):
 
 
 if __name__ == "__main__":
-    second_pass(load(sys.argv[1] if len(sys.argv) > 1 else "results.csv"))
+    second_pass(load(sys.argv[1] if len(sys.argv) > 1 else None))

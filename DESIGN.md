@@ -18,8 +18,9 @@ executed when this file was written.
   With the original hard cutoff, sensing noise flipped neighbors in and out of
   separation range, and an honest agent's next move could not be predicted by
   an observer (median P2 residual 0.07-0.10 against a maximum possible velocity
-  change of 0.2 per step). With the taper the median residual is 0.025, about
-  the sensing noise. The radii above were re-chosen after this change.
+  change of 0.2 per step). With the taper the median residual is 0.025 at the
+  two sparser radii, 0.029 at R = 1.7 and 0.034 at R = 2.0, close to the
+  sensing noise. The radii above were re-chosen after this change.
 
 ## Attackers
 An attacker keeps the social forces but replaces the goal term with its own
@@ -68,7 +69,10 @@ Primary
 Secondary
 - time to contain: first time exposure stays at or below 0.1 for 20 steps
 
-20 seeds (0-19) per cell, the same seeds for every defense.
+20 seeds (0-19) per cell, the same seeds for every defense. A seed fixes the
+starting positions and the choice of attackers. It does not fix the noise:
+defenses draw different numbers of random values, so their noise streams
+differ.
 
 ## Predictions
 H1 local checking cuts heading error against liar_strong and open_strong at
@@ -99,3 +103,30 @@ H6 on-off attackers keep more trust than constant ones.
 4. Exploratory follow-ups, not pre-specified: one check at a time, and trust
    thresholds 0.5-0.9 (`extras.py`); the time course of an attacker's visible
    error (`diagnose.py`).
+
+## Corrections after a second-machine rerun (2026-12-22)
+A full rerun on another machine reproduced every quoted number (details in the
+README) and prompted these corrections. None changes a result; each changes how
+a result is described.
+1. Median P2 residual. This file first said 0.025 for the smoothed rule. That
+   is the value at R = 1.0 and 1.4; it is 0.029 at R = 1.7 and 0.034 at
+   R = 2.0. Corrected above.
+2. W-MSR and the influence measures. `influenced_mean` and
+   `trusted_links_mean` count an attacker link as trusted unless the defense
+   has excluded it. W-MSR never excludes, so under W-MSR these equal the raw
+   link counts in all 4,800 attack rows. "Influence removed" is therefore
+   reported only for local checking and the central monitors. W-MSR is compared
+   on heading error and cohesion.
+3. Row counts. Under no defense and W-MSR the liar and the strong open attacker
+   are the same run (480 of 480 identical), because nothing reads the
+   announcement. Pooled "960 rows" there means 480 distinct runs.
+4. Operating point. The 1% false-exclusion match was fitted on seeds 1000-1007.
+   In the sweep's honest-only runs local checking measured 0.5% to 1.2% and the
+   central monitors 0.8% to 1.0%.
+5. Seeds. See the note under Measures: seeds pair starting conditions, not
+   noise.
+6. Reproducibility. The README claimed bit-for-bit determinism for fixed
+   library versions. Across platforms the agreement is to about 3e-9.
+7. Scripts. `tables.py` and `analyze.py` now read the stored results unless
+   given another file, and `tables.py` no longer rewrites `chart_rows.json`
+   unless asked.
